@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: virus-filechecker
+  labels:
+    app: virus-filechecker
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: virus-filechecker
+  template:
+    metadata:
+      labels:
+        app: virus-filechecker
+    spec:
+      containers:
+        - name: virus-filecheker
+          image: fs
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
